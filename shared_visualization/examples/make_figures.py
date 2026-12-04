@@ -75,8 +75,8 @@ def comparison_figures():
     rank_table(main, metrics=('relative_improvement', 'wasserstein_improvement', 'gap_closed')).to_csv(
         OUT / 'rank_table_full_seed_0.csv', index=False)
 
-    note = source_note(REQUIRED, 'Band: bootstrap interval from the evaluation report (this mask only). Only these '
-                                 'four methods have runs at 10% missing; the others were run at 30% only.')
+    note = source_note(REQUIRED, 'Shaded band: 95% interval for this mask. These four methods were evaluated at '
+                                 'both 10% and 30% missing.')
     # The two random forests nearly coincide, so end-of-line labels would overlap; the legend names all four.
     save(missing_rate_curves(results.select(method=BOTH_RATES), methods=BOTH_RATES, highlight=BOTH_RATES, note=note,
                              direct_labels=False),
